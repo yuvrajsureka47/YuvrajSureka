@@ -155,9 +155,21 @@
     .mobile-menu a:hover { color: var(--gold); }
     .mobile-menu.open { display: flex; }
 
+    /* ── Header resume button ───────────────────────────────────── */
+    .nav-cta {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); text-decoration: none;
+      border: 1px solid var(--golddim); padding: 7px 14px;
+      margin-left: 10px; white-space: nowrap;
+      transition: all 0.25s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .hamburger { display: flex; }
+      .nav-cta { padding: 5px 10px; font-size: 0.56rem; margin-left: 6px; }
     }
 
     /* ── Hero ───────────────────────────────────────────────────── */
@@ -313,29 +325,20 @@
 
     @media (max-width: 768px) { .calc-wrap { grid-template-columns: 1fr; } }
 
-    /* ── Services ────────────────────────────────────────────────── */
-    #services { background: var(--card); }
-    .services-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; }
-    .service-info p { color: var(--muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 16px; }
-    .service-points { margin-top: 24px; }
-    .sp-item { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
-    .sp-dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
-    .sp-text { font-size: 0.88rem; color: var(--text); }
+    /* ── Hiring / open to roles ─────────────────────────────────── */
+    #hire { background: var(--card); }
+    .hire-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; }
+    .hire-info p { color: var(--muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 16px; }
+    .hire-info p:last-child { margin-bottom: 0; }
 
     /* Reach box */
     .reach-box { background: var(--surface); border: 1px solid var(--border); padding: 32px; }
     .reach-box .gold-label { display: block; margin-bottom: 16px; }
     .reach-intro { font-size: 0.88rem; color: var(--muted); line-height: 1.75; margin-bottom: 28px; }
-    .reach-steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 28px; border: 1px solid var(--border); }
-    .reach-step { display: flex; align-items: flex-start; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
-    .reach-step:last-child { border-bottom: none; }
-    .reach-num { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--golddim); flex-shrink: 0; padding-top: 2px; letter-spacing: 0.05em; }
-    .reach-step-title { font-size: 0.9rem; color: var(--text); font-weight: 500; margin-bottom: 3px; }
-    .reach-step-desc { font-size: 0.8rem; color: var(--faint); line-height: 1.5; }
     .reach-actions { display: flex; flex-direction: column; gap: 0; margin-bottom: 20px; }
     .reach-note { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--faint); text-align: center; margin-top: 16px; letter-spacing: 0.05em; }
 
-    @media (max-width: 860px) { .services-wrap { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .hire-wrap { grid-template-columns: 1fr; } }
 
     /* ── Contact strip ──────────────────────────────────────────── */
     #contact { background: var(--black); }
@@ -392,9 +395,9 @@
         <a href="#research">Research</a>
         <a href="#tools">Markets</a>
         <a href="#calculator">SIP Calc</a>
-        <a href="#services">Services</a>
         <a href="#contact">Contact</a>
       </div>
+      <a href="Yuvraj_Sureka_Resume.pdf" download="Yuvraj_Sureka_Resume.pdf" class="nav-cta">Resume ↓</a>
       <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
@@ -405,8 +408,8 @@
       <a href="#research" onclick="closeMenu()">Research</a>
       <a href="#tools" onclick="closeMenu()">Markets</a>
       <a href="#calculator" onclick="closeMenu()">SIP Calculator</a>
-      <a href="#services" onclick="closeMenu()">Services</a>
       <a href="#contact" onclick="closeMenu()">Contact</a>
+      <a href="Yuvraj_Sureka_Resume.pdf" download="Yuvraj_Sureka_Resume.pdf" onclick="closeMenu()">Resume (PDF)</a>
     </div>
   </nav>
 
@@ -429,8 +432,8 @@
       </p>
 
       <div class="hero-btns fade-up d3">
-        <a href="#research" class="btn-gold">View Research</a>
-        <a href="#services" class="btn-ghost">Book a Session</a>
+        <a href="Yuvraj_Sureka_Resume.pdf" download="Yuvraj_Sureka_Resume.pdf" class="btn-gold">Download Resume ↓</a>
+        <a href="#research" class="btn-ghost">View Research</a>
       </div>
 
       <div class="hero-stats fade-up d4">
@@ -447,8 +450,8 @@
           <span class="stat-lbl">Level I Passed<br>Level II Candidate</span>
         </div>
         <div class="stat-box">
-          <span class="stat-val">1.5M+</span>
-          <span class="stat-lbl">Social Media<br>Impressions</span>
+          <span class="stat-val">1M+</span>
+          <span class="stat-lbl">Organic<br>Impressions</span>
         </div>
       </div>
     </div>
@@ -474,7 +477,7 @@
             From analyzing geographic segments in earnings calls to mapping sector rotations and macro inflections, I am driven by the belief that true edge comes from asking better questions — and backing them with numbers.
           </p>
           <p>
-            Currently working as an Investment Banking Analyst at Verity Knowledge Solutions, with past experience in equity research (US Defense & Tech, Indian Equities ), wealth management, and quantitative backtesting. Long-term, my goal is to found and manage an independent fund.
+            Currently working as an Investment Banking Analyst at Verity Knowledge Solutions, with past experience in equity research (US Defense & Tech, Indian Equities), wealth management, and quantitative backtesting. Long-term, my goal is to found and manage an independent fund.
           </p>
 
           <!-- Timeline -->
@@ -482,7 +485,7 @@
             <div class="gold-label" style="margin-bottom:20px;">Career Journey</div>
 
             <div class="tl-item">
-              <div class="tl-left"><span class="tl-year">2025–Now</span></div>
+              <div class="tl-left"><span class="tl-year">2026–Now</span></div>
               <div class="tl-line">
                 <div class="tl-role">IB Analyst</div>
                 <div class="tl-org">Verity Knowledge Solutions</div>
@@ -520,7 +523,7 @@
             <div class="tl-item">
               <div class="tl-left"><span class="tl-year">2023–2026</span></div>
               <div class="tl-line">
-                <div class="tl-role">BCOM IF, CFA & CPA</div>
+                <div class="tl-role">B.Com IF integrated with CFA and CPA</div>
                 <div class="tl-org">Christ University, Bengaluru</div>
                 <div class="tl-desc">Dual focus on professional certifications and academic finance.</div>
               </div>
@@ -626,7 +629,7 @@
         <div class="proj-card">
           <span class="proj-tag">Multi-Asset Dashboard</span>
           <div class="proj-title">MacroPulse Dashboard</div>
-          <p class="proj-desc">A live institutional-style dashboard tracking equities, bonds, commodities, crypto, and FX across global markets in real time.</p>
+          <p class="proj-desc">A live institutional-style dashboard tracking equities, bonds, commodities, crypto, FX, and volatility across global markets in real time.</p>
           <a href="https://yuvrajsureka47.github.io/Multi-Asset-Dashboard/" class="proj-link" target="_blank" rel="noopener">Open Dashboard</a>
         </div>
 
@@ -655,7 +658,7 @@
           <span class="proj-tag">All Projects</span>
           <div class="proj-title">Full Research Archive</div>
           <p class="proj-desc">I have uploaded a large collection of research materials, reports, pitch decks, and market insights on LinkedIn. Head over to my profile to browse all published work.</p>
-          <a href="https://www.linkedin.com/in/yuvrajsureka47" class="proj-link" target="_blank" rel="noopener">Open Drive Folder</a>
+          <a href="https://www.linkedin.com/in/yuvrajsureka47" class="proj-link" target="_blank" rel="noopener">Browse on LinkedIn</a>
         </div>
 
       </div>
@@ -757,71 +760,38 @@
     </div>
   </section>
 
-  <!-- ── Services ───────────────────────────────────────────────── -->
-  <section id="services">
+  <!-- ── Hiring / open to roles ─────────────────────────────────── -->
+  <section id="hire">
     <div class="container">
       <div class="sec-header fade-up">
-        <span class="gold-label">Consultation</span>
-        <h2 class="sec-title">Services</h2>
+        <span class="gold-label">Open to Opportunities</span>
+        <h2 class="sec-title">Hiring</h2>
       </div>
 
-      <div class="services-wrap">
-        <div class="service-info fade-up">
-          <p>Focused sessions on equity research, macro strategy, trading frameworks, career guidance in finance, and AI workflows. Each session is structured and outcome-oriented.</p>
-          <p>Send your request with what you want to achieve from the session. I review each request personally and respond within 24 hours.</p>
-
-          <div class="service-points">
-            <div class="gold-label" style="margin-bottom:16px;">What We Can Cover</div>
-            <div class="sp-item"><div class="sp-dot"></div><div class="sp-text">Equity research — stock analysis, valuation, sector deep-dives</div></div>
-            <div class="sp-item"><div class="sp-dot"></div><div class="sp-text">Macro discussion — rates, FX, cross-asset flows, global macro</div></div>
-            <div class="sp-item"><div class="sp-dot"></div><div class="sp-text">Trading frameworks — ICT, market structure, risk management</div></div>
-            <div class="sp-item"><div class="sp-dot"></div><div class="sp-text">Career guidance — CFA strategy, IB analyst path, buy-side careers</div></div>
-            <div class="sp-item"><div class="sp-dot"></div><div class="sp-text">AI workflows — research tools, automation in finance</div></div>
-          </div>
+      <div class="hire-wrap">
+        <div class="hire-info fade-up">
+          <p><strong style="color:var(--gold);font-weight:400;">Open to analyst roles in equity research and investment banking.</strong></p>
+          <p>Currently an Investment Banking Analyst at Verity Knowledge Solutions, supporting UBS global banking analytics across three-statement and operating models, company and strip profiles, and DCM, ECM and M&amp;A capital markets coverage.</p>
+          <p>CFA Level I passed, NISM Certified Research Analyst, and Bloomberg Trading Challenge World Rank 4 with All India Rank 1.</p>
         </div>
 
         <div class="reach-box fade-up d2">
-          <span class="gold-label">How to Reach Me</span>
+          <span class="gold-label">Get in Touch</span>
           <p class="reach-intro">
-            To book a session, simply reach out through any of the channels below. Mention your name, what you want to discuss, and your expected outcome — and I will get back to you within 24 hours.
+            For an opening, a referral, or a conversation about a role, reach me by email or on LinkedIn. My CV is one page and downloadable below.
           </p>
 
-          <div class="reach-steps">
-            <div class="reach-step">
-              <span class="reach-num">01</span>
-              <div>
-                <div class="reach-step-title">Send an Email</div>
-                <div class="reach-step-desc">Write your name, topic, and expected outcome in the email body.</div>
-              </div>
-            </div>
-            <div class="reach-step">
-              <span class="reach-num">02</span>
-              <div>
-                <div class="reach-step-title">I Review Personally</div>
-                <div class="reach-step-desc">Every request is reviewed by me. I respond within 24 hours with next steps.</div>
-              </div>
-            </div>
-            <div class="reach-step">
-              <span class="reach-num">03</span>
-              <div>
-                <div class="reach-step-title">Session Confirmed</div>
-                <div class="reach-step-desc">We align on a time and the session is scheduled.</div>
-              </div>
-            </div>
-          </div>
-
           <div class="reach-actions">
-            <a href="mailto:yuvrajsureka47@gmail.com?subject=Session Request&body=Hi Yuvraj,%0D%0A%0D%0AName: %0D%0ATopic I want to discuss: %0D%0AExpected outcome: %0D%0A%0D%0AThanks" class="btn-gold" style="width:100%;justify-content:center;">
-              ✉ Email Me Directly
+            <a href="mailto:yuvrajsureka47@gmail.com?subject=Analyst%20role%20%E2%80%94%20Yuvraj%20Sureka" class="btn-gold" style="width:100%;justify-content:center;">
+              ✉ Email Me
             </a>
             <a href="https://www.linkedin.com/in/yuvrajsureka47" target="_blank" rel="noopener" class="btn-ghost" style="width:100%;justify-content:center;margin-top:10px;">
               💼 Message on LinkedIn
             </a>
+            <a href="Yuvraj_Sureka_Resume.pdf" download="Yuvraj_Sureka_Resume.pdf" class="btn-ghost" style="width:100%;justify-content:center;margin-top:10px;">
+              ↓ Download Resume (PDF)
+            </a>
           </div>
-
-          <p class="reach-note">
-            You can also call or WhatsApp on <strong style="color:var(--gold)">+91 6001930875</strong>
-          </p>
         </div>
       </div>
     </div>
@@ -851,10 +821,10 @@
           <div class="contact-name">Email</div>
           <div class="contact-handle">yuvrajsureka47@gmail.com</div>
         </a>
-        <a href="tel:+916001930875" class="contact-card">
-          <span class="contact-icon">📞</span>
-          <div class="contact-name">Phone</div>
-          <div class="contact-handle">+91 6001930875</div>
+        <a href="Yuvraj_Sureka_Resume.pdf" download="Yuvraj_Sureka_Resume.pdf" class="contact-card">
+          <span class="contact-icon">📄</span>
+          <div class="contact-name">Resume</div>
+          <div class="contact-handle">PDF · one page</div>
         </a>
       </div>
     </div>
@@ -863,12 +833,12 @@
   <!-- ── Footer ─────────────────────────────────────────────────── -->
   <footer>
     <div class="container">
-      <p>© 2025 <span>Yuvraj Sureka</span> · All research is for informational purposes only. Not financial advice.</p>
+      <p>© 2026 <span>Yuvraj Sureka</span> · All research is for informational purposes only. Not financial advice.</p>
     </div>
   </footer>
 
   <!-- Toast -->
-  <div id="toast">Message sent ✓</div>
+  <div id="toast"></div>
 
   <!-- ── Scripts ─────────────────────────────────────────────────── -->
   <script>
