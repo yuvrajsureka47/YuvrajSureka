@@ -886,7 +886,7 @@
       return '₹' + Math.round(n).toLocaleString('en-IN');
     }
 
-    function calculateSIP() {
+    function calculateSIP(announce = true) {
       const monthly   = parseFloat(document.getElementById('sip_amount').value) || 0;
       const annualR   = parseFloat(document.getElementById('sip_rate').value) || 0;
       const years     = parseInt(document.getElementById('sip_years').value) || 0;
@@ -924,11 +924,11 @@
       document.getElementById('r_real').textContent      = formatINR(realValue);
       document.getElementById('r_final_sip').textContent = formatINR(finalSIP);
 
-      showToast('Calculated ✓');
+      if (announce) showToast('Calculated ✓');
     }
 
-    // Run on load with defaults
-    calculateSIP();
+    // Run on load with defaults (no toast until the user asks)
+    calculateSIP(false);
 
     /* ── Enter key on calc inputs ── */
     document.querySelectorAll('.field input').forEach(inp => {
