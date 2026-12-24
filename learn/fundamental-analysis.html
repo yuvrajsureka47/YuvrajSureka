@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading a business: statements, ratios and value | Yuvraj Sureka</title>
+  <meta name="description" content="The three financial statements, the ratios that matter and the ones that flatter, a discounted cash flow worked line by line, and the margin of safety." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/learn.css" />
+</head>
+<body>
+
+<header class="lp-bar">
+  <div class="lp-bar-inner">
+    <a href="../index.html" class="lp-back">← Yuvraj Sureka</a>
+    <nav class="lp-nav">
+      <a href="../index.html#calculators">Calculators</a>
+      <a href="../index.html#learn">All explainers</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="lp">
+  <p class="lp-kicker">Learn · Fundamental analysis</p>
+  <h1>Reading a business: statements, ratios and value</h1>
+  <p class="lp-stand">A share is a claim on a company's future cash flows. Fundamental analysis is the work of estimating those cash flows, deciding what they are worth today, and refusing to pay more than that.</p>
+  <p class="lp-meta">Educational only · Last updated 25 December 2026</p>
+
+  <h2>The three statements, and how they lock together</h2>
+  <p><strong>The profit and loss statement</strong> covers a period: revenue, costs, operating profit, interest, tax, and what is left for shareholders. <strong>The balance sheet</strong> is a snapshot on one date: what the company owns, what it owes, and the book value of equity. <strong>The cash flow statement</strong> reconciles the two, and it is the statement that is hardest to dress up.</p>
+  <p>The links are what make the statements useful. Profit that never arrives as cash shows up as rising receivables or inventory on the balance sheet. A company can report growing profit for several years while its operating cash flow goes backwards, and the cash flow statement is where you see it first.</p>
+  <p>In India the format is prescribed by Schedule III of the Companies Act, 2013, and listed companies report under Ind AS. The notes and the auditor's report carry as much information as the headline numbers: related-party transactions, contingent liabilities, and any qualification on the accounts.</p>
+
+  <h2>Ratios worth knowing, and what each one hides</h2>
+  <table>
+    <thead>
+      <tr><th>Ratio</th><th>What it tells you</th><th>Where it misleads</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>P/E</td><td>Price paid per rupee of earnings</td><td>Useless across industries; distorted by one-off gains and by cyclical peaks</td></tr>
+      <tr><td>EV/EBITDA</td><td>Whole-business value against operating profit, before capital structure</td><td>Ignores capital intensity; EBITDA is not cash</td></tr>
+      <tr><td>ROE</td><td>Return earned on shareholders' book equity</td><td>Rises with leverage; a 25% ROE on a stretched balance sheet is not quality</td></tr>
+      <tr><td>ROCE</td><td>Operating return on all capital employed</td><td>Needs care with capitalised items and cash piles</td></tr>
+      <tr><td>Debt / equity</td><td>Leverage</td><td>Hides the maturity profile and the cost of the debt</td></tr>
+      <tr><td>Interest coverage</td><td>How many times operating profit covers interest</td><td>EBIT is not cash; a 2× cover can still be fragile</td></tr>
+      <tr><td>Free cash flow</td><td>Operating cash flow minus capital expenditure</td><td>A single year is noise; use the cycle</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">Definitions follow the usual reporting conventions under Ind AS; the point is what each ratio cannot see.</p>
+
+  <div class="box calc">
+    <span class="box-label">Worked example: DuPont, in three lines</span>
+    <p>Revenue ₹1,000 crore. Net profit ₹100 crore. Total assets ₹1,250 crore. Equity ₹500 crore.</p>
+    <p>Net margin = 100 ÷ 1,000 = <strong>10.0%</strong></p>
+    <p>Asset turnover = 1,000 ÷ 1,250 = <strong>0.80×</strong></p>
+    <p>Leverage = 1,250 ÷ 500 = <strong>2.50×</strong></p>
+    <p>ROE = 10.0% × 0.80 × 2.50 = <strong>20.0%</strong> <span class="muted">(check: 100 ÷ 500 = 20.0%)</span></p>
+    <p class="muted">The decomposition is the point. Two companies with 20% ROE can be entirely different businesses: one earns it on margin, the other on leverage, and only one survives a bad year.</p>
+  </div>
+
+  <h2>Valuation: a discounted cash flow, line by line</h2>
+  <p>A DCF says a business is worth the cash it will generate, discounted back at a rate that reflects the risk of not getting it. Free cash flow to the firm (FCFF) is the cash available to all capital providers after tax and reinvestment; WACC is the blended cost of that capital.</p>
+  <p>Take a company with FCFF of ₹100 crore today, growing 10% a year for five years, a WACC of 12%, terminal growth of 4%, net debt of ₹150 crore and 10 crore shares outstanding.</p>
+
+  <table>
+    <thead>
+      <tr><th>Year</th><th class="num">FCFF (₹ cr)</th><th class="num">Discount factor at 12%</th><th class="num">Present value (₹ cr)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td class="num">110.0</td><td class="num">0.893</td><td class="num">98.2</td></tr>
+      <tr><td>2</td><td class="num">121.0</td><td class="num">0.797</td><td class="num">96.5</td></tr>
+      <tr><td>3</td><td class="num">133.1</td><td class="num">0.712</td><td class="num">94.7</td></tr>
+      <tr><td>4</td><td class="num">146.4</td><td class="num">0.636</td><td class="num">93.0</td></tr>
+      <tr><td>5</td><td class="num">161.1</td><td class="num">0.567</td><td class="num">91.4</td></tr>
+      <tr><td>Sum of five years</td><td class="num"></td><td class="num"></td><td class="num">473.8</td></tr>
+      <tr><td>Terminal value at year 5</td><td class="num">2,093.7</td><td class="num">0.567</td><td class="num">1,188.0</td></tr>
+      <tr><td>Enterprise value</td><td class="num"></td><td class="num"></td><td class="num">1,661.8</td></tr>
+      <tr><td>Less net debt</td><td class="num"></td><td class="num"></td><td class="num">(150.0)</td></tr>
+      <tr><td>Equity value</td><td class="num"></td><td class="num"></td><td class="num">1,511.8</td></tr>
+      <tr><td>Per share, 10 crore shares</td><td class="num"></td><td class="num"></td><td class="num">₹151.18</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">Terminal value = FCFF in year 5 × (1 + 4%) ÷ (12% − 4%). Arithmetic example, not a forecast of any company.</p>
+
+  <p>Two things to take from that table. First, <strong>71% of the enterprise value sits in the terminal value</strong>. The model is mostly a statement about what happens after year five, which is why terminal growth assumptions deserve more scrutiny than the five-year forecast. Second, a DCF is not a price target; it is a way of making your assumptions explicit so you can see which one the current price implies.</p>
+
+  <h2>Margin of safety</h2>
+  <p>Benjamin Graham's rule, from <em>The Intelligent Investor</em>, is that you should buy at a discount to your estimate of value, not at it, because your estimate is wrong. The discount is the margin that absorbs the error. A ₹151 estimate bought at ₹110 gives you a 27% margin; bought at ₹150, you are underwriting your own precision.</p>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><strong>Extrapolating one good year.</strong> Margins mean-revert; a peak-margin year capitalised at a peak multiple is how valuations break.</li>
+    <li><strong>Ignoring cash conversion.</strong> Profit that sits in receivables is not profit you can spend.</li>
+    <li><strong>Comparing P/E across industries.</strong> A 15× P/E means different things for a lender and a software company.</li>
+    <li><strong>Treating book value as value.</strong> For an asset-light business, book equity is close to irrelevant.</li>
+    <li><strong>Anchoring on the price.</strong> "It fell 40%, so it's cheap" is a statement about the past price, not the business.</li>
+    <li><strong>One scenario.</strong> A single DCF output is a point estimate pretending to be a valuation; run the bear case.</li>
+  </ul>
+
+  <h2>What to read next</h2>
+  <p>Read one annual report cover to cover, including the notes and the auditor's report. Then read Graham's <em>The Intelligent Investor</em> for the margin of safety, and a standard corporate finance text for WACC and terminal value mechanics. For Indian reporting specifics, Schedule III of the Companies Act and the Ind AS standards are the primary sources.</p>
+
+  <div class="lp-talk">
+    <p>I am happy to talk this through: how to build a three-statement model, why two companies with the same ROE are not the same business, or how sensitive a DCF is to its terminal assumption. <a href="mailto:yuvrajsureka47@gmail.com?subject=Fundamental%20analysis%20question">Email me</a> or use the <a href="../index.html#contact">contact section</a>.</p>
+  </div>
+
+  <footer class="lp-sources">
+    <h2>Sources</h2>
+    <ol>
+      <li>Companies Act, 2013, Schedule III (form of financial statements); Ind AS as notified by the Ministry of Corporate Affairs.</li>
+      <li>SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, for listed-company disclosure and the annual report.</li>
+      <li>Benjamin Graham, <em>The Intelligent Investor</em>, 1949 (margin of safety).</li>
+      <li>Worked examples above use illustrative figures and standard formulas: ROE decomposition (net margin × asset turnover × equity multiplier) and FCFF discounted at WACC with a Gordon-growth terminal value.</li>
+    </ol>
+    <p class="disclaimer">This is educational material about how fundamental analysis is done. It is not investment advice, not a recommendation of any company or security, and not a solicitation. Illustrative numbers are not forecasts. I am not a SEBI-registered investment adviser.</p>
+  </footer>
+
+  <div class="lp-foot">© 2026 Yuvraj Sureka · <a href="../index.html">yuvrajsureka47.github.io/YuvrajSureka</a></div>
+</main>
+
+</body>
+</html>

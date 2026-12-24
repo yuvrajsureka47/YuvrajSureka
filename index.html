@@ -184,7 +184,7 @@
       background: radial-gradient(ellipse, rgba(200,168,75,0.08) 0%, transparent 70%);
       pointer-events: none;
     }
-    .hero-content { position: relative; z-index: 1; padding: 60px 0 80px; }
+    .hero-content { position: relative; z-index: 1; padding: 60px 24px 80px; }
     .hero-tag { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
     .hero-tag span.line { width: 32px; height: 1px; background: var(--gold); }
     .hero-h1 {
@@ -377,6 +377,137 @@
       transition: all 0.35s cubic-bezier(0.22,1,0.36,1);
     }
     #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── Top navigation: action buttons + all-sections menu ─────── */
+    .nav-actions { display: flex; align-items: center; gap: 6px; }
+    .nav-btn {
+      font-family: 'DM Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      border: 1px solid var(--border2); background: transparent;
+      padding: 7px 12px; white-space: nowrap; cursor: pointer;
+      transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible { color: var(--gold); border-color: var(--golddim); outline: none; }
+    .nav-btn.primary { color: var(--gold); border-color: var(--golddim); }
+    .nav-btn.primary:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+    .nav-menu-btn[aria-expanded="true"] { color: var(--gold); border-color: var(--golddim); }
+
+    .site-menu {
+      display: none;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+    .site-menu.open { display: block; }
+    .site-menu-inner {
+      max-width: 1100px; margin: 0 auto; padding: 22px 24px 26px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 24px;
+    }
+    .site-menu a {
+      font-family: 'DM Mono', monospace; font-size: 0.68rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text); text-decoration: none;
+      padding: 9px 0; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    }
+    .site-menu a:hover { color: var(--gold); }
+    .site-menu a span { color: var(--faint); font-size: 0.58rem; letter-spacing: 0.06em; text-transform: none; }
+    .site-menu .menu-note {
+      grid-column: 1 / -1; font-family: 'DM Mono', monospace; font-size: 0.58rem;
+      color: var(--faint); letter-spacing: 0.08em; padding-top: 4px;
+    }
+
+    /* Mobile type scale: keep the hero headline inside a 390px screen */
+    @media (max-width: 520px) {
+      .hero-h1 { font-size: clamp(1.95rem, 8.6vw, 2.4rem); }
+      .hero-sub { font-size: 0.92rem; }
+      .sec-title { font-size: clamp(1.8rem, 7vw, 2.2rem); }
+      .calc-tab { padding: 7px 9px; font-size: 0.55rem; }
+      .stat-box { padding: 16px 12px; min-width: 0; }
+      .stat-lbl { font-size: 0.52rem; letter-spacing: 0.05em; }
+      .stat-val { font-size: 1.6rem; }
+    }
+
+    @media (max-width: 1000px) {
+      .nav-actions { display: none; }
+      .hamburger { display: flex; }
+      .site-menu-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .site-menu-inner { grid-template-columns: 1fr; padding: 16px 20px 20px; }
+    }
+
+    /* ── Calculator tabs ────────────────────────────────────────── */
+    .calc-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 26px;
+    }
+    .calc-tab {
+      font-family: 'DM Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); background: transparent;
+      border: 1px solid var(--border); padding: 8px 12px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .calc-tab:hover { color: var(--gold); border-color: var(--golddim); }
+    .calc-tab[aria-selected="true"] { color: var(--black); background: var(--gold); border-color: var(--gold); }
+
+    .calc-panel { display: none; }
+    .calc-panel.active { display: block; }
+    .calc-panel .calc-about {
+      margin-top: 18px; border: 1px solid var(--border); background: var(--surface);
+      padding: 18px 22px;
+    }
+    .calc-about p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+    .calc-about .worked {
+      margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border2);
+      font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--gold);
+      line-height: 1.8; letter-spacing: 0.02em;
+    }
+    .calc-about .worked b { color: var(--text); font-weight: 400; }
+    .calc-formula {
+      font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--faint);
+      margin-top: 10px; line-height: 1.7; letter-spacing: 0.02em;
+    }
+    .result-val.sm { font-size: 1.05rem; }
+    .result-val .unit { font-size: 0.9rem; color: var(--muted); }
+
+    /* ── Amortisation table ─────────────────────────────────────── */
+    .amort {
+      margin-top: 22px; border: 1px solid var(--border);
+      max-height: 340px; overflow: auto;
+    }
+    .amort table { width: 100%; border-collapse: collapse; font-family: 'DM Mono', monospace; font-size: 0.66rem; }
+    .amort th {
+      position: sticky; top: 0; background: var(--surface); color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.08em; font-weight: 400;
+      text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--border2);
+    }
+    .amort th:first-child, .amort td:first-child { text-align: left; }
+    .amort td { padding: 6px 10px; text-align: right; color: var(--text); border-bottom: 1px solid var(--border); }
+    .amort tr:nth-child(12n+1) td { border-bottom: 1px solid var(--border2); }
+    .amort td:last-child { color: var(--muted); }
+
+    /* ── Learn cards ────────────────────────────────────────────── */
+    .learn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .learn-card {
+      background: var(--black); padding: 30px 28px; text-decoration: none;
+      display: flex; flex-direction: column; transition: background 0.2s;
+    }
+    .learn-card:hover { background: var(--surface); }
+    .learn-card .learn-tag { font-family: 'DM Mono', monospace; font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .learn-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.35rem; color: var(--text); margin-bottom: 10px; line-height: 1.25; }
+    .learn-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.65; flex: 1; margin-bottom: 16px; }
+    .learn-card .learn-go { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+    .learn-card.wide { grid-column: 1 / -1; }
+    @media (max-width: 700px) { .learn-grid { grid-template-columns: 1fr; } }
+
+    .edu-note {
+      margin-top: 22px; border-left: 2px solid var(--golddim);
+      padding: 10px 0 10px 16px; font-size: 0.8rem; color: var(--faint); line-height: 1.7;
+    }
+
   </style>
 </head>
 
@@ -389,27 +520,32 @@
         <div class="nav-diamond"></div>
         <span class="nav-name">Yuvraj Sureka</span>
       </a>
-      <div class="nav-links">
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#tools">Markets</a>
-        <a href="#calculator">SIP Calc</a>
-        <a href="#contact">Contact</a>
+
+      <div class="nav-actions">
+        <a href="Yuvraj_Sureka_Resume.pdf" download="Yuvraj_Sureka_Resume.pdf" class="nav-btn primary">Resume ↓</a>
+        <a href="#calculators" class="nav-btn" onclick="openCalc('sip')">SIP Calculator</a>
+        <a href="https://yuvrajsureka47.github.io/Multi-Asset-Dashboard/" target="_blank" rel="noopener" class="nav-btn">Macro Dashboard ↗</a>
+        <a href="https://yuvrajsureka47.github.io/Daily-Market-Brief/" target="_blank" rel="noopener" class="nav-btn">Daily Brief ↗</a>
+        <button class="nav-btn nav-menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteMenu" onclick="toggleSiteMenu()">All Sections ▾</button>
       </div>
-      <a href="Yuvraj_Sureka_Resume.pdf" download="Yuvraj_Sureka_Resume.pdf" class="nav-cta">Resume ↓</a>
-      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+
+      <button class="hamburger" id="hamburger" onclick="toggleSiteMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#home" onclick="closeMenu()">Home</a>
-      <a href="#about" onclick="closeMenu()">About</a>
-      <a href="#research" onclick="closeMenu()">Research</a>
-      <a href="#tools" onclick="closeMenu()">Markets</a>
-      <a href="#calculator" onclick="closeMenu()">SIP Calculator</a>
-      <a href="#contact" onclick="closeMenu()">Contact</a>
-      <a href="Yuvraj_Sureka_Resume.pdf" download="Yuvraj_Sureka_Resume.pdf" onclick="closeMenu()">Resume (PDF)</a>
+
+    <div class="site-menu" id="siteMenu">
+      <div class="site-menu-inner">
+        <a href="Yuvraj_Sureka_Resume.pdf" download="Yuvraj_Sureka_Resume.pdf" onclick="closeSiteMenu()">Resume <span>PDF</span></a>
+        <a href="#research" onclick="closeSiteMenu()">Research <span>papers</span></a>
+        <a href="#projects" onclick="closeSiteMenu()">Projects <span>tools</span></a>
+        <a href="#calculators" onclick="closeSiteMenu()">Calculators <span>8 tools</span></a>
+        <a href="#learn" onclick="closeSiteMenu()">Learn <span>5 explainers</span></a>
+        <a href="https://yuvrajsureka47.github.io/Multi-Asset-Dashboard/" target="_blank" rel="noopener" onclick="closeSiteMenu()">Dashboard <span>live ↗</span></a>
+        <a href="https://yuvrajsureka47.github.io/Daily-Market-Brief/" target="_blank" rel="noopener" onclick="closeSiteMenu()">Daily Brief <span>today's ↗</span></a>
+        <a href="#contact" onclick="closeSiteMenu()">Contact <span>email</span></a>
+        <div class="menu-note">All calculators run in your browser. Nothing is stored or sent.</div>
+      </div>
     </div>
   </nav>
 
@@ -452,6 +588,319 @@
         <div class="stat-box">
           <span class="stat-val">1M+</span>
           <span class="stat-lbl">Organic<br>Impressions</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Calculators ────────────────────────────────────────────── -->
+  <section id="calculators">
+    <div class="container">
+      <div class="sec-header fade-up">
+        <span class="gold-label">Finance Tools · Free · No Sign-Up</span>
+        <h2 class="sec-title">Calculators</h2>
+        <p class="sec-sub">Eight calculators that run entirely in your browser. Every one shows the maths it used, and a worked example you can check by hand.</p>
+      </div>
+
+      <div class="calc-tabs" role="tablist" aria-label="Calculators">
+        <button class="calc-tab" role="tab" id="tab-sip" aria-controls="panel-sip" aria-selected="true" onclick="openCalc('sip')">SIP</button>
+        <button class="calc-tab" role="tab" id="tab-stepup" aria-controls="panel-stepup" aria-selected="false" onclick="openCalc('stepup')">Step-Up SIP</button>
+        <button class="calc-tab" role="tab" id="tab-lumpsum" aria-controls="panel-lumpsum" aria-selected="false" onclick="openCalc('lumpsum')">Lumpsum</button>
+        <button class="calc-tab" role="tab" id="tab-swp" aria-controls="panel-swp" aria-selected="false" onclick="openCalc('swp')">SWP</button>
+        <button class="calc-tab" role="tab" id="tab-goal" aria-controls="panel-goal" aria-selected="false" onclick="openCalc('goal')">Goal</button>
+        <button class="calc-tab" role="tab" id="tab-cagr" aria-controls="panel-cagr" aria-selected="false" onclick="openCalc('cagr')">CAGR</button>
+        <button class="calc-tab" role="tab" id="tab-real" aria-controls="panel-real" aria-selected="false" onclick="openCalc('real')">Real Return</button>
+        <button class="calc-tab" role="tab" id="tab-emi" aria-controls="panel-emi" aria-selected="false" onclick="openCalc('emi')">Loan EMI</button>
+      </div>
+
+      <!-- SIP -->
+      <div class="calc-panel active" id="panel-sip" role="tabpanel" aria-labelledby="tab-sip">
+        <div class="calc-wrap">
+          <div class="calc-form">
+            <span class="gold-label">Inputs</span>
+            <div class="field">
+              <label for="sip_amount">Monthly investment (₹)</label>
+              <input type="number" id="sip_amount" value="10000" min="100" step="500" />
+            </div>
+            <div class="field">
+              <label for="sip_rate">Expected annual return (%)</label>
+              <input type="number" id="sip_rate" value="12" min="0" max="50" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="sip_years">Duration (years)</label>
+              <input type="number" id="sip_years" value="10" min="1" max="50" step="1" />
+            </div>
+            <div class="field">
+              <label for="sip_inflation">Inflation, for the real value (%)</label>
+              <input type="number" id="sip_inflation" value="6" min="0" max="20" step="0.1" />
+            </div>
+            <button class="calc-btn" onclick="runCalc('sip')">Calculate</button>
+          </div>
+          <div class="calc-result">
+            <span class="gold-label">Results</span>
+            <div class="result-item"><span class="result-lbl">Total invested</span><span class="result-val" id="r_sip_invested">—</span></div>
+            <div class="result-item"><span class="result-lbl">Maturity value</span><span class="result-val big" id="r_sip_maturity">—</span></div>
+            <div class="result-item"><span class="result-lbl">Wealth gained</span><span class="result-val" id="r_sip_gain">—</span></div>
+            <div class="result-item"><span class="result-lbl">Maturity in today's money</span><span class="result-val" id="r_sip_real">—</span></div>
+            <p class="result-note">Each instalment is invested at the start of the month and compounds monthly at the annual rate divided by twelve.</p>
+          </div>
+        </div>
+        <div class="calc-about">
+          <p><b>What it does.</b> Grows a fixed monthly investment at a fixed annual return, so you can see what a SIP becomes over time and how much of that is your own money.</p>
+          <div class="worked">Worked example: ₹10,000 a month for 10 years at 12% = <b>₹23,23,391</b> on ₹12,00,000 invested. The last line deflates it by 6% inflation, which gives <b>₹12,97,369</b> in today's money.</div>
+        </div>
+      </div>
+
+      <!-- Step-up SIP -->
+      <div class="calc-panel" id="panel-stepup" role="tabpanel" aria-labelledby="tab-stepup">
+        <div class="calc-wrap">
+          <div class="calc-form">
+            <span class="gold-label">Inputs</span>
+            <div class="field">
+              <label for="su_amount">Starting monthly investment (₹)</label>
+              <input type="number" id="su_amount" value="10000" min="100" step="500" />
+            </div>
+            <div class="field">
+              <label for="su_step">Annual step-up (%)</label>
+              <input type="number" id="su_step" value="10" min="0" max="50" step="1" />
+            </div>
+            <div class="field">
+              <label for="su_rate">Expected annual return (%)</label>
+              <input type="number" id="su_rate" value="12" min="0" max="50" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="su_years">Duration (years)</label>
+              <input type="number" id="su_years" value="10" min="1" max="50" step="1" />
+            </div>
+            <button class="calc-btn" onclick="runCalc('stepup')">Calculate</button>
+          </div>
+          <div class="calc-result">
+            <span class="gold-label">Results</span>
+            <div class="result-item"><span class="result-lbl">Total invested</span><span class="result-val" id="r_su_invested">—</span></div>
+            <div class="result-item"><span class="result-lbl">Maturity value</span><span class="result-val big" id="r_su_maturity">—</span></div>
+            <div class="result-item"><span class="result-lbl">Wealth gained</span><span class="result-val" id="r_su_gain">—</span></div>
+            <div class="result-item"><span class="result-lbl">Final year's monthly instalment</span><span class="result-val sm" id="r_su_final">—</span></div>
+            <p class="result-note">The instalment rises once a year, on each anniversary of the start.</p>
+          </div>
+        </div>
+        <div class="calc-about">
+          <p><b>What it does.</b> Same as a SIP, except the monthly amount goes up every year, which is how most people's savings actually behave as income grows.</p>
+          <div class="worked">Worked example: ₹10,000 a month, stepped up 10% a year, for 10 years at 12% = <b>₹33,74,326</b> on ₹19,12,491 invested. The final year's instalment is <b>₹23,579</b> a month.</div>
+        </div>
+      </div>
+
+      <!-- Lumpsum -->
+      <div class="calc-panel" id="panel-lumpsum" role="tabpanel" aria-labelledby="tab-lumpsum">
+        <div class="calc-wrap">
+          <div class="calc-form">
+            <span class="gold-label">Inputs</span>
+            <div class="field">
+              <label for="ls_amount">Amount invested today (₹)</label>
+              <input type="number" id="ls_amount" value="500000" min="100" step="10000" />
+            </div>
+            <div class="field">
+              <label for="ls_rate">Expected annual return (%)</label>
+              <input type="number" id="ls_rate" value="12" min="0" max="50" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="ls_years">Duration (years)</label>
+              <input type="number" id="ls_years" value="15" min="1" max="50" step="1" />
+            </div>
+            <button class="calc-btn" onclick="runCalc('lumpsum')">Calculate</button>
+          </div>
+          <div class="calc-result">
+            <span class="gold-label">Results</span>
+            <div class="result-item"><span class="result-lbl">Value at the end</span><span class="result-val big" id="r_ls_maturity">—</span></div>
+            <div class="result-item"><span class="result-lbl">Gain</span><span class="result-val" id="r_ls_gain">—</span></div>
+            <div class="result-item"><span class="result-lbl">Multiple of money</span><span class="result-val sm" id="r_ls_multiple">—</span></div>
+            <p class="result-note">Compounded annually: value = principal × (1 + rate)^years.</p>
+          </div>
+        </div>
+        <div class="calc-about">
+          <p><b>What it does.</b> Compounds a single amount at a fixed annual return, the way a one-time investment behaves.</p>
+          <div class="worked">Worked example: ₹5,00,000 at 12% for 15 years = <b>₹27,36,783</b>, which is 5.47 times the money invested.</div>
+        </div>
+      </div>
+
+      <!-- SWP -->
+      <div class="calc-panel" id="panel-swp" role="tabpanel" aria-labelledby="tab-swp">
+        <div class="calc-wrap">
+          <div class="calc-form">
+            <span class="gold-label">Inputs</span>
+            <div class="field">
+              <label for="swp_corpus">Starting corpus (₹)</label>
+              <input type="number" id="swp_corpus" value="5000000" min="10000" step="50000" />
+            </div>
+            <div class="field">
+              <label for="swp_withdrawal">Monthly withdrawal (₹)</label>
+              <input type="number" id="swp_withdrawal" value="40000" min="100" step="1000" />
+            </div>
+            <div class="field">
+              <label for="swp_rate">Expected annual return (%)</label>
+              <input type="number" id="swp_rate" value="8" min="0" max="50" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="swp_years">Withdrawal period (years)</label>
+              <input type="number" id="swp_years" value="20" min="1" max="50" step="1" />
+            </div>
+            <button class="calc-btn" onclick="runCalc('swp')">Calculate</button>
+          </div>
+          <div class="calc-result">
+            <span class="gold-label">Results</span>
+            <div class="result-item"><span class="result-lbl">Corpus at the end</span><span class="result-val big" id="r_swp_left">—</span></div>
+            <div class="result-item"><span class="result-lbl">Total withdrawn</span><span class="result-val" id="r_swp_withdrawn">—</span></div>
+            <div class="result-item"><span class="result-lbl">Corpus lasts</span><span class="result-val sm" id="r_swp_lasts">—</span></div>
+            <p class="result-note" id="r_swp_note">Withdrawals come out after each month's return is credited.</p>
+          </div>
+        </div>
+        <div class="calc-about">
+          <p><b>What it does.</b> Takes a fixed amount out of a corpus every month while the balance keeps earning, and tells you whether the money lasts the period you asked for. This is the arithmetic behind an SWP or a retirement drawdown.</p>
+          <div class="worked">Worked example: ₹50,00,000 earning 8%, withdrawing ₹40,000 a month for 20 years = <b>₹96,00,000</b> withdrawn, with <b>₹10,73,197</b> still left. Raise the withdrawal until it runs out and the calculator gives you the month.</div>
+        </div>
+      </div>
+
+      <!-- Goal -->
+      <div class="calc-panel" id="panel-goal" role="tabpanel" aria-labelledby="tab-goal">
+        <div class="calc-wrap">
+          <div class="calc-form">
+            <span class="gold-label">Inputs</span>
+            <div class="field">
+              <label for="goal_target">Target amount (₹)</label>
+              <input type="number" id="goal_target" value="10000000" min="1000" step="100000" />
+            </div>
+            <div class="field">
+              <label for="goal_rate">Expected annual return (%)</label>
+              <input type="number" id="goal_rate" value="12" min="0" max="50" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="goal_years">Years to the goal</label>
+              <input type="number" id="goal_years" value="15" min="1" max="50" step="1" />
+            </div>
+            <button class="calc-btn" onclick="runCalc('goal')">Calculate</button>
+          </div>
+          <div class="calc-result">
+            <span class="gold-label">Results</span>
+            <div class="result-item"><span class="result-lbl">Monthly investment needed</span><span class="result-val big" id="r_goal_monthly">—</span></div>
+            <div class="result-item"><span class="result-lbl">Lumpsum needed today instead</span><span class="result-val" id="r_goal_lumpsum">—</span></div>
+            <div class="result-item"><span class="result-lbl">Total you will put in</span><span class="result-val" id="r_goal_total">—</span></div>
+            <p class="result-note">The monthly figure assumes the instalment is invested at the start of each month.</p>
+          </div>
+        </div>
+        <div class="calc-about">
+          <p><b>What it does.</b> Works backwards from a target: how much you need to put in every month, or as a single amount today, to get there at a given return.</p>
+          <div class="worked">Worked example: ₹1 crore in 15 years at 12% needs <b>₹19,819</b> a month, or <b>₹18,26,963</b> invested today.</div>
+        </div>
+      </div>
+
+      <!-- CAGR -->
+      <div class="calc-panel" id="panel-cagr" role="tabpanel" aria-labelledby="tab-cagr">
+        <div class="calc-wrap">
+          <div class="calc-form">
+            <span class="gold-label">Inputs</span>
+            <div class="field">
+              <label for="cagr_begin">Starting value (₹)</label>
+              <input type="number" id="cagr_begin" value="100000" min="1" step="1000" />
+            </div>
+            <div class="field">
+              <label for="cagr_end">Ending value (₹)</label>
+              <input type="number" id="cagr_end" value="250000" min="1" step="1000" />
+            </div>
+            <div class="field">
+              <label for="cagr_years">Number of years</label>
+              <input type="number" id="cagr_years" value="5" min="0.1" max="60" step="0.5" />
+            </div>
+            <button class="calc-btn" onclick="runCalc('cagr')">Calculate</button>
+          </div>
+          <div class="calc-result">
+            <span class="gold-label">Results</span>
+            <div class="result-item"><span class="result-lbl">Compound annual growth rate</span><span class="result-val big" id="r_cagr_pct">—</span></div>
+            <div class="result-item"><span class="result-lbl">Multiple of money</span><span class="result-val" id="r_cagr_multiple">—</span></div>
+            <div class="result-item"><span class="result-lbl">Absolute gain</span><span class="result-val" id="r_cagr_gain">—</span></div>
+            <p class="result-note">CAGR is the steady annual rate that would take the starting value to the ending value. It says nothing about the path in between.</p>
+          </div>
+        </div>
+        <div class="calc-about">
+          <p><b>What it does.</b> Converts a total gain over several years into one annual rate, so two investments held for different lengths of time can be compared fairly.</p>
+          <div class="worked">Worked example: ₹1,00,000 becoming ₹2,50,000 in 5 years is <b>20.11%</b> a year, not 30% (the total gain divided by the years), because the gains compound.</div>
+        </div>
+      </div>
+
+      <!-- Real return -->
+      <div class="calc-panel" id="panel-real" role="tabpanel" aria-labelledby="tab-real">
+        <div class="calc-wrap">
+          <div class="calc-form">
+            <span class="gold-label">Inputs</span>
+            <div class="field">
+              <label for="rr_nominal">Nominal return (% a year)</label>
+              <input type="number" id="rr_nominal" value="12" min="-20" max="50" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="rr_inflation">Inflation (% a year)</label>
+              <input type="number" id="rr_inflation" value="6" min="0" max="30" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="rr_amount">Future value to convert (₹)</label>
+              <input type="number" id="rr_amount" value="2323391" min="1" step="10000" />
+            </div>
+            <div class="field">
+              <label for="rr_years">Years until that value arrives</label>
+              <input type="number" id="rr_years" value="10" min="1" max="60" step="1" />
+            </div>
+            <button class="calc-btn" onclick="runCalc('real')">Calculate</button>
+          </div>
+          <div class="calc-result">
+            <span class="gold-label">Results</span>
+            <div class="result-item"><span class="result-lbl">Real return a year</span><span class="result-val big" id="r_rr_real">—</span></div>
+            <div class="result-item"><span class="result-lbl">That future value in today's money</span><span class="result-val" id="r_rr_value">—</span></div>
+            <div class="result-item"><span class="result-lbl">Purchasing power lost</span><span class="result-val" id="r_rr_lost">—</span></div>
+            <p class="result-note">Real return = (1 + nominal) ÷ (1 + inflation) − 1. Subtracting the two rates gives a slightly wrong answer.</p>
+          </div>
+        </div>
+        <div class="calc-about">
+          <p><b>What it does.</b> Strips inflation out of a return, so you can see what the money actually buys when it arrives.</p>
+          <div class="worked">Worked example: 12% nominal with 6% inflation is <b>5.66%</b> real. ₹23,23,391 arriving in 10 years is worth <b>₹12,97,369</b> in today's rupees.</div>
+        </div>
+      </div>
+
+      <!-- Loan EMI -->
+      <div class="calc-panel" id="panel-emi" role="tabpanel" aria-labelledby="tab-emi">
+        <div class="calc-wrap">
+          <div class="calc-form">
+            <span class="gold-label">Inputs</span>
+            <div class="field">
+              <label for="emi_principal">Loan amount (₹)</label>
+              <input type="number" id="emi_principal" value="2000000" min="1000" step="50000" />
+            </div>
+            <div class="field">
+              <label for="emi_rate">Interest rate (% a year)</label>
+              <input type="number" id="emi_rate" value="8.5" min="0" max="40" step="0.05" />
+            </div>
+            <div class="field">
+              <label for="emi_years">Tenure (years)</label>
+              <input type="number" id="emi_years" value="20" min="1" max="40" step="1" />
+            </div>
+            <button class="calc-btn" onclick="runCalc('emi')">Calculate</button>
+          </div>
+          <div class="calc-result">
+            <span class="gold-label">Results</span>
+            <div class="result-item"><span class="result-lbl">Monthly EMI</span><span class="result-val big" id="r_emi_payment">—</span></div>
+            <div class="result-item"><span class="result-lbl">Total interest</span><span class="result-val" id="r_emi_interest">—</span></div>
+            <div class="result-item"><span class="result-lbl">Total repayment</span><span class="result-val" id="r_emi_total">—</span></div>
+            <div class="result-item"><span class="result-lbl">Interest as a share of the loan</span><span class="result-val sm" id="r_emi_share">—</span></div>
+            <p class="result-note">EMI = P × i × (1+i)^n ÷ ((1+i)^n − 1), where i is the monthly rate and n the number of months.</p>
+          </div>
+        </div>
+        <div class="calc-about">
+          <p><b>What it does.</b> Gives the fixed monthly payment on a loan, the interest you pay in total, and the month-by-month schedule showing how much of each payment is interest and how much reduces the balance.</p>
+          <div class="worked">Worked example: ₹20,00,000 at 8.5% for 20 years = <b>₹17,356</b> a month, and <b>₹21,65,552</b> of interest over the life of the loan.</div>
+        </div>
+        <div class="amort" id="emi_schedule_wrap">
+          <table>
+            <thead>
+              <tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr>
+            </thead>
+            <tbody id="emi_schedule"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -608,13 +1057,13 @@
     </div>
   </section>
 
-  <!-- ── Research / Projects ────────────────────────────────────── -->
+  <!-- ── Research ───────────────────────────────────────────────── -->
   <section id="research">
     <div class="container">
       <div class="sec-header fade-up">
         <span class="gold-label">Original Work</span>
-        <h2 class="sec-title">Research & Projects</h2>
-        <p class="sec-sub">Independently authored research spanning macro strategy, equity deep-dives, and quantitative tools.</p>
+        <h2 class="sec-title">Research</h2>
+        <p class="sec-sub">Independently authored research: macro themes, sector deep-dives and the full archive.</p>
       </div>
 
       <div class="proj-grid fade-up d1">
@@ -625,6 +1074,35 @@
           <p class="proj-desc">A visual research paper and Substack article exploring India's demographic dividend, workforce shifts, and long-term growth implications.</p>
           <a href="https://substack.com/@yuvrajsureka" class="proj-link" target="_blank" rel="noopener">Read on Substack</a>
         </div>
+
+        <div class="proj-card">
+          <span class="proj-tag">Equity Research</span>
+          <div class="proj-title">US Defense &amp; Cybersecurity</div>
+          <p class="proj-desc">Thematic research on the $1T+ Defense Supercycle and $300B+ Cybersecurity TAM. Analyzed 10+ companies across ARR growth, NRR, and R&amp;D intensity.</p>
+          <a href="https://drive.google.com/drive/folders/1zJWRGd3EuaTy_fP91aRS-CQWMFGEILzW" class="proj-link" target="_blank" rel="noopener">View Report</a>
+        </div>
+
+        <div class="proj-card">
+          <span class="proj-tag">All Projects</span>
+          <div class="proj-title">Full Research Archive</div>
+          <p class="proj-desc">I have uploaded a large collection of research materials, reports, pitch decks, and market insights on LinkedIn. Head over to my profile to browse all published work.</p>
+          <a href="https://www.linkedin.com/in/yuvrajsureka47" class="proj-link" target="_blank" rel="noopener">Browse on LinkedIn</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Projects ───────────────────────────────────────────────── -->
+  <section id="projects">
+    <div class="container">
+      <div class="sec-header fade-up">
+        <span class="gold-label">Things I Built</span>
+        <h2 class="sec-title">Projects</h2>
+        <p class="sec-sub">Live tools and systems I run day to day.</p>
+      </div>
+
+      <div class="proj-grid fade-up d1">
 
         <div class="proj-card">
           <span class="proj-tag">Multi-Asset Dashboard</span>
@@ -641,27 +1119,59 @@
         </div>
 
         <div class="proj-card">
-          <span class="proj-tag">Equity Research</span>
-          <div class="proj-title">US Defense & Cybersecurity</div>
-          <p class="proj-desc">Thematic research on the $1T+ Defense Supercycle and $300B+ Cybersecurity TAM. Analyzed 10+ companies across ARR growth, NRR, and R&D intensity.</p>
-          <a href="https://drive.google.com/drive/folders/1zJWRGd3EuaTy_fP91aRS-CQWMFGEILzW" class="proj-link" target="_blank" rel="noopener">View Report</a>
-        </div>
-
-        <div class="proj-card">
           <span class="proj-tag">Trading Systems</span>
-          <div class="proj-title">Trade Journal & Backtesting Tool</div>
+          <div class="proj-title">Trade Journal &amp; Backtesting Tool</div>
           <p class="proj-desc">Browser-based trade journal with analytics and playbook tabs. Built for structured trade tracking across 5 asset classes using ICT concepts.</p>
           <a href="https://drive.google.com/drive/folders/1zJWRGd3EuaTy_fP91aRS-CQWMFGEILzW" class="proj-link" target="_blank" rel="noopener">View Project</a>
         </div>
 
-        <div class="proj-card">
-          <span class="proj-tag">All Projects</span>
-          <div class="proj-title">Full Research Archive</div>
-          <p class="proj-desc">I have uploaded a large collection of research materials, reports, pitch decks, and market insights on LinkedIn. Head over to my profile to browse all published work.</p>
-          <a href="https://www.linkedin.com/in/yuvrajsureka47" class="proj-link" target="_blank" rel="noopener">Browse on LinkedIn</a>
-        </div>
-
       </div>
+    </div>
+  </section>
+
+  <!-- ── Learn ──────────────────────────────────────────────────── -->
+  <section id="learn">
+    <div class="container">
+      <div class="sec-header fade-up">
+        <span class="gold-label">Explained From First Principles</span>
+        <h2 class="sec-title">Learn</h2>
+        <p class="sec-sub">Five pieces on how Indian markets actually work: the mechanics, a worked example with real numbers, the mistakes that cost people money, and what to read next.</p>
+      </div>
+
+      <div class="learn-grid fade-up d1">
+        <a class="learn-card" href="learn/mutual-funds.html">
+          <span class="learn-tag">Funds</span>
+          <h3>Mutual funds: pooling, costs and tax</h3>
+          <p>How a fund is structured, what the expense ratio actually pays for, direct versus regular plans, and how gains are taxed from 23 July 2024.</p>
+          <span class="learn-go">Read the explainer →</span>
+        </a>
+        <a class="learn-card" href="learn/derivatives.html">
+          <span class="learn-tag">Derivatives</span>
+          <h3>Futures and options: leverage with a clock</h3>
+          <p>Forwards, futures, calls and puts, margin, expiry, and the rules SEBI changed in 2024-25. Includes why 93% of individual F&amp;O traders lost money between FY22 and FY24.</p>
+          <span class="learn-go">Read the explainer →</span>
+        </a>
+        <a class="learn-card" href="learn/equity-markets.html">
+          <span class="learn-tag">Markets</span>
+          <h3>The Indian equity market, end to end</h3>
+          <p>Primary and secondary markets, an IPO from draft papers to listing, indices and free float, settlement, market-cap tiers and the regulators.</p>
+          <span class="learn-go">Read the explainer →</span>
+        </a>
+        <a class="learn-card" href="learn/technical-analysis.html">
+          <span class="learn-tag">Technical analysis</span>
+          <h3>Price, volume and what charts can prove</h3>
+          <p>Trend, support and resistance, moving averages, RSI and position sizing, with a hand-worked example and an honest account of what the evidence supports.</p>
+          <span class="learn-go">Read the explainer →</span>
+        </a>
+        <a class="learn-card wide" href="learn/fundamental-analysis.html">
+          <span class="learn-tag">Fundamental analysis</span>
+          <h3>Reading a business: statements, ratios and value</h3>
+          <p>The three statements, the ratios that matter and the ones that flatter, a discounted cash flow worked line by line, and the margin of safety.</p>
+          <span class="learn-go">Read the explainer →</span>
+        </a>
+      </div>
+
+      <p class="edu-note">These pieces are educational. They explain how the products and markets work; they are not investment advice, not a recommendation to buy or sell anything, and not a solicitation. I am not a SEBI-registered investment adviser.</p>
     </div>
   </section>
 
@@ -687,75 +1197,6 @@
           <p class="tool-desc">Multi-asset live dashboard tracking 6 asset classes — equities, bonds, commodities, crypto, FX, and volatility — on one screen.</p>
           <div class="tool-go">Open Dashboard →</div>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── SIP Calculator ─────────────────────────────────────────── -->
-  <section id="calculator">
-    <div class="container">
-      <div class="sec-header fade-up">
-        <span class="gold-label">Finance Tool</span>
-        <h2 class="sec-title">SIP Calculator</h2>
-        <p class="sec-sub">Calculate your SIP maturity with step-up and inflation adjustment built in.</p>
-      </div>
-
-      <div class="calc-wrap">
-        <div class="calc-form fade-up">
-          <span class="gold-label">Inputs</span>
-
-          <div class="field">
-            <label>Monthly Investment Amount (₹)</label>
-            <input type="number" id="sip_amount" placeholder="e.g. 5000" value="5000" min="100" />
-          </div>
-          <div class="field">
-            <label>Expected Annual Return (%)</label>
-            <input type="number" id="sip_rate" placeholder="e.g. 12" value="12" min="1" max="50" step="0.1" />
-          </div>
-          <div class="field">
-            <label>Investment Duration (Years)</label>
-            <input type="number" id="sip_years" placeholder="e.g. 10" value="10" min="1" max="40" />
-          </div>
-          <div class="field">
-            <label>Step-Up SIP (% increase every year)</label>
-            <input type="number" id="sip_stepup" placeholder="e.g. 10" value="10" min="0" max="50" step="1" />
-          </div>
-          <div class="field">
-            <label>Inflation Rate (% per year, for real value)</label>
-            <input type="number" id="sip_inflation" placeholder="e.g. 6" value="6" min="0" max="20" step="0.1" />
-          </div>
-
-          <button class="calc-btn" onclick="calculateSIP()">Calculate Returns</button>
-        </div>
-
-        <div class="calc-result fade-up d2">
-          <span class="gold-label">Results</span>
-
-          <div class="result-item">
-            <span class="result-lbl">Total Amount Invested</span>
-            <span class="result-val" id="r_invested">₹6,00,000</span>
-          </div>
-          <div class="result-item">
-            <span class="result-lbl">Estimated Maturity Value</span>
-            <span class="result-val big" id="r_maturity">₹11,61,695</span>
-          </div>
-          <div class="result-item">
-            <span class="result-lbl">Total Wealth Gained</span>
-            <span class="result-val" id="r_gain">₹5,61,695</span>
-          </div>
-          <div class="result-item">
-            <span class="result-lbl">Inflation-Adjusted Value</span>
-            <span class="result-val" id="r_real">₹8,18,730</span>
-          </div>
-          <div class="result-item">
-            <span class="result-lbl">Final Monthly SIP Amount</span>
-            <span class="result-val" id="r_final_sip">₹12,969</span>
-          </div>
-
-          <p class="result-note">
-            Step-up SIP increases your monthly investment by the step-up % every year. Inflation adjustment shows you what the maturity value is worth in today's money. Returns are illustrative and not guaranteed.
-          </p>
-        </div>
       </div>
     </div>
   </section>
@@ -840,100 +1281,186 @@
   <!-- Toast -->
   <div id="toast"></div>
 
-  <!-- ── Scripts ─────────────────────────────────────────────────── -->
+  <!-- ── Scripts ────────────────────────────────────────────────────────────── -->
+  <script src="assets/calc.js"></script>
   <script>
-    /* ── Mobile menu ── */
-    function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
+    /* ── Menu ── */
+    function toggleSiteMenu() {
+      const menu = document.getElementById('siteMenu');
+      const btn = document.getElementById('menuBtn');
+      const ham = document.getElementById('hamburger');
+      const open = !menu.classList.contains('open');
+      menu.classList.toggle('open', open);
+      if (btn) btn.setAttribute('aria-expanded', String(open));
+      if (ham) ham.setAttribute('aria-expanded', String(open));
     }
-    function closeMenu() {
-      document.getElementById('mobileMenu').classList.remove('open');
+    function closeSiteMenu() {
+      const menu = document.getElementById('siteMenu');
+      if (!menu.classList.contains('open')) return;
+      menu.classList.remove('open');
+      const btn = document.getElementById('menuBtn');
+      const ham = document.getElementById('hamburger');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (ham) ham.setAttribute('aria-expanded', 'false');
     }
-
-    /* ── Active nav on scroll ── */
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(s => {
-        if (window.scrollY >= s.offsetTop - 80) current = s.id;
-      });
-      navLinks.forEach(a => {
-        a.classList.remove('active');
-        if (a.getAttribute('href') === '#' + current) a.classList.add('active');
-      });
-    }, { passive: true });
+    document.addEventListener('click', function (e) {
+      const menu = document.getElementById('siteMenu');
+      if (!menu.classList.contains('open')) return;
+      if (e.target.closest('#siteMenu') || e.target.closest('#menuBtn') || e.target.closest('#hamburger')) return;
+      closeSiteMenu();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSiteMenu(); });
 
     /* ── Fade-up on scroll ── */
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.12 });
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    document.querySelectorAll('.fade-up').forEach(function (el) { observer.observe(el); });
 
-    /* ── Toast helper ── */
+    /* ── Toast ── */
     function showToast(msg) {
       const t = document.getElementById('toast');
+      if (!t) return;
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3500);
+      setTimeout(function () { t.classList.remove('show'); }, 2500);
     }
 
-    /* ── SIP Calculator ── */
-    function formatINR(n) {
-      if (n >= 1e7) return '₹' + (n / 1e7).toFixed(2) + ' Cr';
-      if (n >= 1e5) return '₹' + (n / 1e5).toFixed(2) + ' L';
+    /* ── Formatting: full rupees with Indian digit grouping ── */
+    function fmt(n) {
+      if (!isFinite(n)) return '—';
       return '₹' + Math.round(n).toLocaleString('en-IN');
     }
+    function pct(n, dp) {
+      if (!isFinite(n)) return '—';
+      return n.toFixed(dp === undefined ? 2 : dp) + '%';
+    }
+    function num(id) { return parseFloat(document.getElementById(id).value); }
 
-    function calculateSIP(announce = true) {
-      const monthly   = parseFloat(document.getElementById('sip_amount').value) || 0;
-      const annualR   = parseFloat(document.getElementById('sip_rate').value) || 0;
-      const years     = parseInt(document.getElementById('sip_years').value) || 0;
-      const stepup    = parseFloat(document.getElementById('sip_stepup').value) || 0;
-      const inflation = parseFloat(document.getElementById('sip_inflation').value) || 0;
-
-      if (!monthly || !annualR || !years) {
-        showToast('Please fill all required fields.');
-        return;
-      }
-
-      const monthlyR = annualR / 100 / 12;
-      let maturity = 0;
-      let invested = 0;
-      let currentMonthly = monthly;
-      let finalSIP = monthly;
-
-      for (let y = 0; y < years; y++) {
-        finalSIP = currentMonthly;
-        for (let m = 0; m < 12; m++) {
-          invested += currentMonthly;
-          maturity = (maturity + currentMonthly) * (1 + monthlyR);
-        }
-        currentMonthly *= (1 + stepup / 100);
-      }
-
-      const gain = maturity - invested;
-
-      // Inflation-adjusted real value (deflate by inflation over full period)
-      const realValue = maturity / Math.pow(1 + inflation / 100, years);
-
-      document.getElementById('r_invested').textContent  = formatINR(invested);
-      document.getElementById('r_maturity').textContent  = formatINR(maturity);
-      document.getElementById('r_gain').textContent      = formatINR(gain);
-      document.getElementById('r_real').textContent      = formatINR(realValue);
-      document.getElementById('r_final_sip').textContent = formatINR(finalSIP);
-
-      if (announce) showToast('Calculated ✓');
+    /* ── Tabs ── */
+    const CALC_IDS = ['sip', 'stepup', 'lumpsum', 'swp', 'goal', 'cagr', 'real', 'emi'];
+    function openCalc(id) {
+      CALC_IDS.forEach(function (k) {
+        const tab = document.getElementById('tab-' + k);
+        const panel = document.getElementById('panel-' + k);
+        const on = (k === id);
+        if (tab) tab.setAttribute('aria-selected', String(on));
+        if (panel) panel.classList.toggle('active', on);
+      });
     }
 
-    // Run on load with defaults (no toast until the user asks)
-    calculateSIP(false);
+    /* ── Calculators ── */
+    function runCalc(kind, silent) {
+      const C = window.Calc;
+      if (!C) return;
 
-    /* ── Enter key on calc inputs ── */
-    document.querySelectorAll('.field input').forEach(inp => {
-      inp.addEventListener('keydown', e => { if (e.key === 'Enter') calculateSIP(); });
+      if (kind === 'sip') {
+        const P = num('sip_amount'), r = num('sip_rate'), y = num('sip_years'), inf = num('sip_inflation');
+        if (!(P > 0) || !(y > 0) || !(r >= 0)) { if (!silent) showToast('Enter a monthly amount, a return and a duration.'); return; }
+        const out = C.sip(P, r, y);
+        document.getElementById('r_sip_invested').textContent = fmt(out.invested);
+        document.getElementById('r_sip_maturity').textContent = fmt(out.maturity);
+        document.getElementById('r_sip_gain').textContent = fmt(out.gain);
+        document.getElementById('r_sip_real').textContent = fmt(C.realValue(out.maturity, inf || 0, y));
+      }
+
+      if (kind === 'stepup') {
+        const P = num('su_amount'), s = num('su_step'), r = num('su_rate'), y = num('su_years');
+        if (!(P > 0) || !(y > 0) || !(r >= 0) || !(s >= 0)) { if (!silent) showToast('Check the inputs.'); return; }
+        const out = C.stepUpSip(P, r, y, s);
+        document.getElementById('r_su_invested').textContent = fmt(out.invested);
+        document.getElementById('r_su_maturity').textContent = fmt(out.maturity);
+        document.getElementById('r_su_gain').textContent = fmt(out.gain);
+        document.getElementById('r_su_final').textContent = fmt(out.finalInstalment) + ' / month';
+      }
+
+      if (kind === 'lumpsum') {
+        const P = num('ls_amount'), r = num('ls_rate'), y = num('ls_years');
+        if (!(P > 0) || !(y > 0) || !(r >= 0)) { if (!silent) showToast('Check the inputs.'); return; }
+        const out = C.lumpsum(P, r, y);
+        document.getElementById('r_ls_maturity').textContent = fmt(out.maturity);
+        document.getElementById('r_ls_gain').textContent = fmt(out.gain);
+        document.getElementById('r_ls_multiple').textContent = (out.maturity / P).toFixed(2) + '×';
+      }
+
+      if (kind === 'swp') {
+        const C0 = num('swp_corpus'), W = num('swp_withdrawal'), r = num('swp_rate'), y = num('swp_years');
+        if (!(C0 > 0) || !(W > 0) || !(y > 0) || !(r >= 0)) { if (!silent) showToast('Check the inputs.'); return; }
+        const out = C.swp(C0, r, W, y);
+        document.getElementById('r_swp_left').textContent = fmt(out.corpusLeft);
+        document.getElementById('r_swp_withdrawn').textContent = fmt(out.totalWithdrawn);
+        const yrs = Math.floor(out.monthsLasted / 12), mths = out.monthsLasted % 12;
+        const span = (yrs > 0 ? yrs + ' yr ' : '') + (mths > 0 ? mths + ' mo' : (yrs > 0 ? '' : '0 mo'));
+        document.getElementById('r_swp_lasts').textContent = out.depleted ? span + ' (runs out)' : span + ' (whole term)';
+        const note = document.getElementById('r_swp_note');
+        if (out.depleted) {
+          note.textContent = 'The corpus runs out in month ' + out.depletedAtMonth + '. Cut the monthly withdrawal, raise the return, or shorten the term.';
+        } else {
+          note.textContent = 'The corpus survives the full term. Withdrawals come out after each month\'s return is credited.';
+        }
+      }
+
+      if (kind === 'goal') {
+        const T = num('goal_target'), r = num('goal_rate'), y = num('goal_years');
+        if (!(T > 0) || !(y > 0) || !(r >= 0)) { if (!silent) showToast('Check the inputs.'); return; }
+        const out = C.goal(T, r, y);
+        document.getElementById('r_goal_monthly').textContent = fmt(out.monthlyRequired) + ' / month';
+        document.getElementById('r_goal_lumpsum').textContent = fmt(out.lumpsumToday);
+        document.getElementById('r_goal_total').textContent = fmt(out.totalContributions);
+      }
+
+      if (kind === 'cagr') {
+        const B = num('cagr_begin'), E = num('cagr_end'), y = num('cagr_years');
+        if (!(B > 0) || !(E > 0) || !(y > 0)) { if (!silent) showToast('Check the inputs.'); return; }
+        const out = C.cagr(B, E, y);
+        document.getElementById('r_cagr_pct').textContent = pct(out.pct);
+        document.getElementById('r_cagr_multiple').textContent = out.multiple.toFixed(2) + '×';
+        document.getElementById('r_cagr_gain').textContent = fmt(E - B);
+      }
+
+      if (kind === 'real') {
+        const nom = num('rr_nominal'), inf = num('rr_inflation'), amt = num('rr_amount'), y = num('rr_years');
+        if (!isFinite(nom) || !(inf >= 0) || !(amt > 0) || !(y > 0)) { if (!silent) showToast('Check the inputs.'); return; }
+        const real = C.realReturn(nom, inf);
+        const today = C.realValue(amt, inf, y);
+        document.getElementById('r_rr_real').textContent = pct(real);
+        document.getElementById('r_rr_value').textContent = fmt(today);
+        document.getElementById('r_rr_lost').textContent = pct((1 - today / amt) * 100, 1);
+      }
+
+      if (kind === 'emi') {
+        const P = num('emi_principal'), r = num('emi_rate'), y = num('emi_years');
+        if (!(P > 0) || !(y > 0) || !(r >= 0)) { if (!silent) showToast('Check the inputs.'); return; }
+        const out = C.emi(P, r, Math.round(y * 12));
+        document.getElementById('r_emi_payment').textContent = fmt(out.emi) + ' / month';
+        document.getElementById('r_emi_interest').textContent = fmt(out.totalInterest);
+        document.getElementById('r_emi_total').textContent = fmt(out.totalPayment);
+        document.getElementById('r_emi_share').textContent = pct(out.totalInterest / P * 100, 1) + ' of the loan amount';
+        const rows = out.schedule.map(function (row) {
+          return '<tr><td>' + row.month + '</td><td>' + fmt(row.payment) + '</td><td>' + fmt(row.interest) +
+                 '</td><td>' + fmt(row.principal) + '</td><td>' + fmt(row.balance) + '</td></tr>';
+        }).join('');
+        document.getElementById('emi_schedule').innerHTML = rows;
+      }
+
+      if (!silent) showToast('Calculated');
+    }
+
+    /* Run every calculator once so no panel shows a placeholder */
+    CALC_IDS.forEach(function (k) { runCalc(k, true); });
+
+    /* Enter key runs the visible panel's calculator */
+    document.querySelectorAll('.calc-panel').forEach(function (panel) {
+      panel.querySelectorAll('input').forEach(function (inp) {
+        inp.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            runCalc(panel.id.replace('panel-', ''));
+          }
+        });
+      });
     });
   </script>
+
 </body>
 </html>

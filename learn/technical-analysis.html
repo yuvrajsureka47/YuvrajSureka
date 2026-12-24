@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Price, volume and what charts can prove | Yuvraj Sureka</title>
+  <meta name="description" content="Trend, support and resistance, moving averages, RSI and position sizing, with hand-worked numbers and an honest account of what the evidence supports." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/learn.css" />
+</head>
+<body>
+
+<header class="lp-bar">
+  <div class="lp-bar-inner">
+    <a href="../index.html" class="lp-back">← Yuvraj Sureka</a>
+    <nav class="lp-nav">
+      <a href="../index.html#calculators">Calculators</a>
+      <a href="../index.html#learn">All explainers</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="lp">
+  <p class="lp-kicker">Learn · Technical analysis</p>
+  <h1>Price, volume and what charts can prove</h1>
+  <p class="lp-stand">Technical analysis studies price and volume to infer the balance of buyers and sellers. It is a description of what has happened, and the honest version of the discipline is clear about the difference between describing a market and forecasting one.</p>
+  <p class="lp-meta">Educational only · Last updated 25 December 2026</p>
+
+  <h2>The three assumptions underneath it</h2>
+  <p>Classical technical analysis, as codified by Edwards and Magee in 1948 from Dow's earlier work, rests on three claims:</p>
+  <ol>
+    <li><strong>Price discounts everything.</strong> All known information is already in the price.</li>
+    <li><strong>Prices move in trends.</strong> A trend persists until something changes the balance of supply and demand.</li>
+    <li><strong>History repeats.</strong> Patterns of human behaviour recur, so past price patterns carry information.</li>
+  </ol>
+  <p>The first is close to the efficient-market view. The second is the basis of trend following. The third is the one that is genuinely contested, and it is where most chart-based claims fail.</p>
+
+  <h2>What a chart actually shows</h2>
+  <p>Four inputs: open, high, low, close, plus volume. Everything else is a transformation of those numbers.</p>
+  <h3>Trend</h3>
+  <p>A sequence of higher highs and higher lows is an uptrend; lower highs and lower lows is a downtrend. This is descriptive and useful: it forces you to define what would have to happen for your view to be wrong.</p>
+  <h3>Support and resistance</h3>
+  <p>Price levels where buying or selling has previously been strong enough to stop a move. They work because orders cluster there: stop losses, limit orders, and the memory of the previous reaction. They are zones, not lines, and they fail regularly, which is why the useful version is "if this level breaks, the balance has changed", not "this level will hold".</p>
+  <h3>Moving averages</h3>
+  <p>An average of the last <em>n</em> closes, recalculated each day. A simple moving average (SMA) weights every day equally; an exponential moving average (EMA) weights recent days more. Price above a rising 200-day average is the standard shorthand for a long-term uptrend.</p>
+
+  <div class="box calc">
+    <span class="box-label">Worked example: a 5-day SMA</span>
+    <p>Closes: 100, 102, 101, 104, 106, 105, 108, 110, 109, 112</p>
+    <p>Day 5: (100 + 102 + 101 + 104 + 106) ÷ 5 = <strong>102.6</strong></p>
+    <p>Day 10: (105 + 108 + 110 + 109 + 112) ÷ 5 = <strong>108.8</strong></p>
+    <p>Price is above a rising average, which is what "uptrend" means in mechanical terms.</p>
+    <p class="muted">The average lags by construction: a five-day SMA turns only after the last two closes stop rising.</p>
+  </div>
+
+  <h3>RSI</h3>
+  <p>The relative strength index, published by J. Welles Wilder in 1978, compares average gains to average losses over a lookback, usually 14 periods, and scales the result to 0–100.</p>
+  <p><strong>RSI = 100 − 100 ÷ (1 + average gain ÷ average loss)</strong></p>
+
+  <div class="box calc">
+    <span class="box-label">Worked example: RSI on a 20-day series</span>
+    <p>Same series, extended: 100 to 126 over 20 closes, 19 changes.</p>
+    <p>Average gain over the last 14 changes: <strong>1.857</strong></p>
+    <p>Average loss: <strong>0.357</strong></p>
+    <p>RS = 1.857 ÷ 0.357 = <strong>5.20</strong></p>
+    <p>RSI = 100 − 100 ÷ 6.20 = <strong>83.9</strong></p>
+    <p class="muted">Above 70 is conventionally called overbought. In a strong trend it can stay there for weeks, which is the main reason "overbought" is a description and not a sell signal.</p>
+  </div>
+
+  <h2>Position sizing is the part that decides whether you survive</h2>
+  <p>Most of the technical vocabulary is optional. Position sizing is not. The arithmetic is simple and it is the difference between a bad month and a blown account.</p>
+  <div class="box calc">
+    <span class="box-label">Worked example: risk 1% of capital</span>
+    <p>Capital: ₹5,00,000. Risk budget per trade: 1% = <strong>₹5,000</strong></p>
+    <p>Entry ₹500, stop loss ₹480 → risk per share = <strong>₹20</strong></p>
+    <p>Shares = 5,000 ÷ 20 = <strong>250</strong></p>
+    <p>Position value = 250 × 500 = <strong>₹1,25,000</strong> <span class="muted">(25% of capital)</span></p>
+    <p>If the stop is hit, the loss is ₹5,000, not 25% of the account.</p>
+    <p class="muted">Tighten the stop to ₹495 and the same ₹5,000 risk buys 1,000 shares, a ₹5,00,000 position. The stop distance sets the size, which is why a stop that is too tight is a leverage decision in disguise.</p>
+  </div>
+
+  <h2>What the evidence supports</h2>
+  <p>Fama's 1970 efficient markets paper set the terms of the argument: if prices already reflect available information, patterns in past prices should not produce reliable excess returns. The empirical answer is not a clean win for either side. Some documented anomalies have survived out-of-sample testing; many have not, and several that did were arbitraged away once published.</p>
+  <p>Two practical conclusions follow. First, the parts of technical analysis that describe risk, trend and position size are robust, because they do not depend on forecasting skill. Second, the parts that promise a specific edge from a specific pattern deserve scepticism: if a shape on a chart reliably printed money, the cost of trading it would rise until it did not.</p>
+  <p>Costs are the quiet killer. Every strategy has to clear brokerage, taxes, bid-ask spread and the slippage between the price you see and the price you get. A high-frequency pattern needs a large gross edge to survive that.</p>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><strong>Stacking indicators.</strong> Five oscillators derived from the same closes are one signal with five names.</li>
+    <li><strong>Fitting the past.</strong> A rule tuned until it explains last year's chart usually explains nothing about next year's.</li>
+    <li><strong>Moving the stop.</strong> Widening a stop turns a planned small loss into an unplanned large one.</li>
+    <li><strong>Sizing by conviction instead of by risk.</strong> The trade you feel best about is the one most likely to be oversized.</li>
+    <li><strong>Ignoring liquidity.</strong> In a thin stock, the stop is a suggestion; there may be no bid when you need one.</li>
+    <li><strong>Confusing a pattern with a probability.</strong> "Head and shoulders often marks a top" is not the same as "this will fall".</li>
+  </ul>
+
+  <h2>What to read next</h2>
+  <p>Wilder's <em>New Concepts in Technical Trading Systems</em> (1978) for RSI, ATR and the parabolic stop, in the original. Edwards and Magee's <em>Technical Analysis of Stock Trends</em> for the classical framework, read as history as much as method. Fama's 1970 paper for the argument against, because a method you cannot defend against its best critique is not one you understand.</p>
+
+  <div class="lp-talk">
+    <p>I am happy to talk this through: how to build a rules-based setup, how to size a position around a stop, or why an indicator is not a forecast. <a href="mailto:yuvrajsureka47@gmail.com?subject=Technical%20analysis%20question">Email me</a> or use the <a href="../index.html#contact">contact section</a>.</p>
+  </div>
+
+  <footer class="lp-sources">
+    <h2>Sources</h2>
+    <ol>
+      <li>J. Welles Wilder Jr., <em>New Concepts in Technical Trading Systems</em>, Trend Research, 1978 (RSI formula, average gain and loss over 14 periods, 70/30 thresholds).</li>
+      <li>Robert D. Edwards and John Magee, <em>Technical Analysis of Stock Trends</em>, 1948 (trend, support and resistance, the three classical assumptions).</li>
+      <li>Eugene F. Fama, "Efficient Capital Markets: A Review of Theory and Empirical Work", <em>Journal of Finance</em>, 1970.</li>
+      <li>Worked examples above use a synthetic price series and are arithmetic demonstrations, not market data. Every figure can be reproduced with the formulas shown.</li>
+    </ol>
+    <p class="disclaimer">This is educational material about how chart-based analysis is constructed. It is not investment advice, not a recommendation of any strategy or security, and not a solicitation. Past price patterns do not predict future returns. I am not a SEBI-registered investment adviser.</p>
+  </footer>
+
+  <div class="lp-foot">© 2026 Yuvraj Sureka · <a href="../index.html">yuvrajsureka47.github.io/YuvrajSureka</a></div>
+</main>
+
+</body>
+</html>

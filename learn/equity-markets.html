@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Indian equity market, end to end | Yuvraj Sureka</title>
+  <meta name="description" content="Primary and secondary markets, an IPO from draft papers to listing, how indices are weighted, T+1 settlement, market-cap tiers and who regulates what in India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/learn.css" />
+</head>
+<body>
+
+<header class="lp-bar">
+  <div class="lp-bar-inner">
+    <a href="../index.html" class="lp-back">← Yuvraj Sureka</a>
+    <nav class="lp-nav">
+      <a href="../index.html#calculators">Calculators</a>
+      <a href="../index.html#learn">All explainers</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="lp">
+  <p class="lp-kicker">Learn · Markets</p>
+  <h1>The Indian equity market, end to end</h1>
+  <p class="lp-stand">Two markets, one set of plumbing. Companies raise money in the primary market; investors trade what already exists in the secondary market. Everything else, the indices, the settlement cycle, the market-cap tiers, follows from how that plumbing is built.</p>
+  <p class="lp-meta">Educational only · Last updated 25 December 2026</p>
+
+  <h2>The primary market: where shares are created</h2>
+  <p>When a company sells shares to the public for the first time, it files a draft red herring prospectus with SEBI. The DRHP is the document that matters: business, risk factors, financials, objects of the issue, and the price band's logic. SEBI reviews it and issues observations; the company then files the red herring prospectus with the price band and opens the issue.</p>
+  <p>Most Indian mainboard IPOs use <strong>book building</strong>. Investors bid at or within the price band rather than paying a fixed price, and the issue is split into three books: qualified institutional buyers, non-institutional investors, and retail. Each category has a reservation, and the allotment is proportionate to demand within each book. An anchor investor round happens a day before the issue opens, at the top of the band, with a lock-in.</p>
+  <p>If a book is oversubscribed, you do not get more shares; you get a smaller allocation. A retail book subscribed five times over means the average retail applicant gets about a fifth of what they applied for. That is arithmetic, not policy.</p>
+  <p>The rules for all of this are in the SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, usually called the ICDR Regulations.</p>
+
+  <h2>The secondary market: where shares change hands</h2>
+  <p>Once listed, shares trade on NSE and BSE. The chain behind a single trade is worth knowing, because it explains why settlement risk is low in India:</p>
+  <ul>
+    <li><strong>Exchange</strong> — matches the buy and the sell, and sets the rules for the segment.</li>
+    <li><strong>Clearing corporation</strong> — becomes the counterparty to both sides, so you never carry the other investor's credit risk.</li>
+    <li><strong>Depositories (NSDL and CDSL)</strong> — hold shares in electronic form. A demat account is your record of holding at a depository, through a depository participant.</li>
+    <li><strong>Broker</strong> — your member of the exchange, who routes the order and settles funds with you.</li>
+  </ul>
+  <p>India moved the cash equity market to <strong>T+1 settlement</strong> in phases from February 2022, with the last tranche moving on 27 January 2023. Trade today, settle tomorrow. That is one of the shortest cycles among major markets, and it reduces the collateral the system has to carry.</p>
+
+  <h2>Indices: a ratio, not a price</h2>
+  <p>An index level is not the price of anything. It is a number calculated relative to a base period, weighted by the free-float market capitalisation of its constituents. Free float is the share of a company available for public trading: it excludes promoter holdings, government stakes and strategic lock-ins.</p>
+  <p>So a company's weight in the Nifty 50 depends on its free-float value, not its total size. Two companies with the same total market capitalisation can have very different index weights if one has a 70% promoter holding and the other is fully floated.</p>
+
+  <div class="box calc">
+    <span class="box-label">Worked example: free-float weighting</span>
+    <p>An index with two constituents.</p>
+    <p>Stock A: free-float market cap ₹6,00,000 crore</p>
+    <p>Stock B: free-float market cap ₹4,00,000 crore</p>
+    <p>Total: ₹10,00,000 crore</p>
+    <p>Weights: A = 6,00,000 ÷ 10,00,000 = <strong>60%</strong>; B = <strong>40%</strong></p>
+    <p>A rises 10%: index moves 0.10 × 60% = <strong>+6.0%</strong></p>
+    <p>B rises 10%: index moves 0.10 × 40% = <strong>+4.0%</strong></p>
+    <p class="muted">This is why "the index went up" and "the market went up" are not the same statement: half the listed universe can fall while a heavily weighted few lift the index.</p>
+  </div>
+
+  <h2>Market-cap tiers, and why they are defined</h2>
+  <p>SEBI standardised the definitions in 2017 so that every fund means the same thing by "large cap":</p>
+  <table>
+    <thead>
+      <tr><th>Tier</th><th>Rank by full market capitalisation</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Large cap</td><td>1st to 100th company</td></tr>
+      <tr><td>Mid cap</td><td>101st to 250th company</td></tr>
+      <tr><td>Small cap</td><td>251st company onwards</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">SEBI circular SEBI/HO/IMD/DF3/CIR/P/2017/114, 6 October 2017. AMFI publishes the stock list used to apply it.</p>
+  <p>The tiers matter beyond labelling. A large-cap fund must hold at least 80% in large caps; a small-cap fund at least 65% in small caps. Liquidity, impact cost and the risk of a price gap all rise as you go down the tiers.</p>
+
+  <h2>Who regulates what</h2>
+  <ul>
+    <li><strong>SEBI</strong> — the market regulator under the SEBI Act, 1992. It writes the ICDR rules for issuance, the LODR rules for listed companies' disclosure, the insider trading regulations (PIT, 2015) and the takeover code (SAST, 2011).</li>
+    <li><strong>RBI</strong> — monetary policy and the banking system, which sets the cost of money that every valuation is measured against.</li>
+    <li><strong>Ministry of Corporate Affairs</strong> — the Companies Act, 2013, which governs how accounts are prepared and filed.</li>
+    <li><strong>Exchanges</strong> — listing obligations, surveillance, and the price bands applied to individual stocks.</li>
+  </ul>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><strong>Treating an index level as a valuation.</strong> A Nifty at 30,000 is not expensive or cheap by itself; the earnings behind it decide that.</li>
+    <li><strong>Ignoring free float.</strong> A stock with a small float can move violently on modest flows, in both directions.</li>
+    <li><strong>Applying for an IPO because it is oversubscribed.</strong> Subscription tells you about demand at the band, not about the price being fair.</li>
+    <li><strong>Trading illiquid small caps with size.</strong> The quoted price is not the price you get when you sell.</li>
+    <li><strong>Forgetting that a listed company must disclose.</strong> Material events are public within a day; anyone trading on it before the disclosure is on the wrong side of the PIT regulations.</li>
+    <li><strong>Assuming T+1 means instant cash.</strong> Settlement moves securities and funds on a schedule; your broker's pay-in and pay-out rules sit on top of it.</li>
+  </ul>
+
+  <h2>What to read next</h2>
+  <p>Read one DRHP end to end. Pick a company you know and read the risk factors and the objects of the issue; it is the fastest way to understand what the primary market actually asks investors to underwrite. Then read SEBI's 2017 circular on scheme categorisation for the tier definitions, and the LODR regulations for what a listed company must disclose and when.</p>
+
+  <div class="lp-talk">
+    <p>I am happy to talk this through: how a book is built, how index weights are recalculated, or what a DRHP's risk factors are really telling you. <a href="mailto:yuvrajsureka47@gmail.com?subject=Equity%20markets%20question">Email me</a> or use the <a href="../index.html#contact">contact section</a>.</p>
+  </div>
+
+  <footer class="lp-sources">
+    <h2>Sources</h2>
+    <ol>
+      <li>SEBI, <em>SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018</em> (as amended), for the IPO process, book building and category reservations.</li>
+      <li>SEBI, <em>Categorization and Rationalization of Mutual Fund Schemes</em>, SEBI/HO/IMD/DF3/CIR/P/2017/114, 6 October 2017: large cap 1–100, mid cap 101–250, small cap 251 onwards, by full market capitalisation.</li>
+      <li>SEBI, <em>SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015</em>; <em>SEBI (Prohibition of Insider Trading) Regulations, 2015</em>; <em>SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011</em>.</li>
+      <li>SEBI and NSE/CDSL, T+1 rolling settlement: permitted from 1 January 2022, introduced in phases from February 2022, final tranche 27 January 2023.</li>
+      <li>SEBI Act, 1992; Companies Act, 2013 (financial statements and filing).</li>
+    </ol>
+    <p class="disclaimer">This is educational material about how the Indian equity market works. It is not investment advice, not a recommendation of any security, and not a solicitation. I am not a SEBI-registered investment adviser.</p>
+  </footer>
+
+  <div class="lp-foot">© 2026 Yuvraj Sureka · <a href="../index.html">yuvrajsureka47.github.io/YuvrajSureka</a></div>
+</main>
+
+</body>
+</html>

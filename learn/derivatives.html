@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Futures and options: leverage with a clock | Yuvraj Sureka</title>
+  <meta name="description" content="How forwards, futures and options work in India, what margin does, the SEBI rules that changed in 2024-25, and why 93% of individual F&O traders lost money between FY22 and FY24." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/learn.css" />
+</head>
+<body>
+
+<header class="lp-bar">
+  <div class="lp-bar-inner">
+    <a href="../index.html" class="lp-back">← Yuvraj Sureka</a>
+    <nav class="lp-nav">
+      <a href="../index.html#calculators">Calculators</a>
+      <a href="../index.html#learn">All explainers</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="lp">
+  <p class="lp-kicker">Learn · Derivatives</p>
+  <h1>Futures and options: leverage with a clock</h1>
+  <p class="lp-stand">A derivative is a contract whose value comes from something else: an index, a stock, a currency, a commodity. That is the whole idea. What makes it dangerous is that you post a fraction of the contract's value, and the contract expires.</p>
+  <p class="lp-meta">Educational only · Last updated 25 December 2026</p>
+
+  <h2>Three building blocks</h2>
+  <h3>Forwards</h3>
+  <p>An agreement today to buy or sell something at a fixed price on a fixed future date, settled privately between two parties. It removes price uncertainty but adds credit risk: if the price moves hard against one side, the other side may not get paid. Indian equity forwards are largely an over-the-counter idea; the exchange-traded version is the futures contract.</p>
+
+  <h3>Futures</h3>
+  <p>A standardised forward traded on an exchange and guaranteed by a clearing corporation. Standardised means the exchange fixes the lot size, the expiry date and the settlement mechanism, so the only thing you negotiate is price. The clearing corporation becomes the counterparty to every trade, which is why futures do not carry the credit risk of a private forward. In exchange, your position is marked to market every day: the day's loss is debited from your margin, and if the margin runs short you get a call to top it up.</p>
+
+  <h3>Options</h3>
+  <p>An option gives the buyer a <em>right</em>, not an obligation. A call gives the right to buy the underlying at the strike price; a put gives the right to sell it. The buyer pays a premium for that right and can lose no more than the premium. The writer (seller) of the option receives the premium and takes on the obligation, which is where the unlimited-looking risk sits.</p>
+
+  <div class="box calc">
+    <span class="box-label">Worked example: one call option</span>
+    <p>Index at 25,000. You buy one 25,000-strike call at a premium of ₹150 per unit. Lot size 75.</p>
+    <p>Premium paid: 150 × 75 = <strong>₹11,250</strong> <span class="muted">(the most you can lose)</span></p>
+    <p>Notional exposure: 25,000 × 75 = <strong>₹18,75,000</strong></p>
+    <p>Breakeven at expiry: 25,000 + 150 = <strong>25,150</strong></p>
+    <p>Index at 25,400: (400 × 75) − 11,250 = <strong>+₹18,750</strong></p>
+    <p>Index at 26,000: (1,000 × 75) − 11,250 = <strong>+₹63,750</strong></p>
+    <p>Index at or below 25,000: <strong>−₹11,250</strong>, and no more</p>
+    <p class="muted">Illustrative numbers, chosen so the lot's notional value sits inside the ₹15–20 lakh minimum contract size SEBI set for new index contracts. Real premiums move every second and are not a function of the payoff alone.</p>
+  </div>
+
+  <p>Two things follow from that table. First, the buyer's loss is capped at the premium, but the probability of losing it is high: an option that finishes out of the money is worth nothing, and most do. Second, the payoff is convex: small moves near the strike change the value a lot, which is why options are described as leveraged instruments even though the buyer cannot lose more than the premium.</p>
+
+  <h2>Margin: the part that gets people</h2>
+  <p>You do not pay the notional value to hold a futures or short option position. You post margin, which in India is computed as SPAN margin plus an extreme loss margin. SPAN estimates the worst plausible one-day move across a portfolio of positions, allowing for offsets between related contracts; ELM adds a buffer on top.</p>
+  <p>The margin is not a fee. It is collateral, and it is marked to market daily. A position that goes against you shrinks your margin, and a shortfall triggers a call. This is how a "small" position becomes a large loss: the leverage that lets you control ₹18 lakh of exposure with a fraction of that in capital also means a 3% move against you can consume a large share of your capital.</p>
+
+  <h2>What SEBI changed in 2024 and 2025</h2>
+  <p>SEBI's October 2024 circular on equity index derivatives introduced six measures, aimed squarely at the retail speculation it had observed on expiry days. The effective dates matter if you are reading older material:</p>
+
+  <table>
+    <thead>
+      <tr><th>Measure</th><th>Effective</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Minimum contract size for new index derivatives raised to ₹15–20 lakh</td><td>20 Nov 2024</td></tr>
+      <tr><td>Only one benchmark index per exchange may have weekly expiry</td><td>20 Nov 2024</td></tr>
+      <tr><td>Additional 2% extreme loss margin on short options on expiry day</td><td>20 Nov 2024</td></tr>
+      <tr><td>Option premium to be collected upfront from buyers</td><td>1 Feb 2025</td></tr>
+      <tr><td>No calendar spread margin benefit on expiry day</td><td>1 Feb 2025</td></tr>
+      <tr><td>Intraday monitoring of position limits</td><td>1 Apr 2025</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">SEBI circular SEBI/HO/MRD/TPD-1/P/CIR/2024/132, 1 October 2024, para 7.</p>
+
+  <p>The direction of travel is consistent: fewer expiries, bigger contracts, less intraday leverage, and tighter monitoring on the day the most money changes hands.</p>
+
+  <h2>What the data says about retail participation</h2>
+  <p>SEBI's own study of the equity derivatives segment is the number to keep in mind. Between FY22 and FY24, <strong>93% of individual traders incurred losses</strong>, with aggregate net losses above <strong>₹1.8 lakh crore</strong> over the three years. In FY24 alone, 91.1% of individual traders, about 73 lakh people, lost money, with an average net loss of ₹1.20 lakh.</p>
+  <p>That is not an argument that derivatives are illegitimate. They are how hedgers transfer risk, and an index futures contract is the cheapest way to hedge a portfolio. It is an argument that the activity most retail participants are doing, short-dated directional trading, has a negative expected value for the average participant after costs.</p>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><strong>Selling options for the premium without sizing the tail.</strong> A short option wins small and often, then loses large. The additional expiry-day ELM exists because that loss is real.</li>
+    <li><strong>Confusing notional exposure with capital at risk.</strong> If a 2% adverse move takes out half your margin, the position is twice as large as you think.</li>
+    <li><strong>Ignoring time.</strong> An option is a wasting asset. Holding a long option through a flat market loses money even when you are directionally right.</li>
+    <li><strong>Averaging a losing futures position.</strong> Marked to market every day, a losing position drains capital while you wait to be proved right.</li>
+    <li><strong>Trading the expiry session.</strong> Gamma and basis risk are highest there, which is precisely why SEBI tightened the rules around it.</li>
+    <li><strong>No separate risk budget.</strong> Derivative losses are usually funded from savings that were meant for something else.</li>
+  </ul>
+
+  <h2>What to read next</h2>
+  <p>Read the SEBI circular itself; it is eight pages and the effective-date table is at the end. Then read the SEBI study on profit and loss in the equity derivatives segment, which sets out the methodology and the FY24 numbers. For the mechanics, the NSE's F&amp;O segment pages carry the contract specifications and margin files for each contract.</p>
+
+  <div class="lp-talk">
+    <p>I am happy to talk this through: how a payoff diagram is built, how SPAN margin is calculated, or why an option's price is not just its intrinsic value. <a href="mailto:yuvrajsureka47@gmail.com?subject=Derivatives%20question">Email me</a> or use the <a href="../index.html#contact">contact section</a>.</p>
+  </div>
+
+  <footer class="lp-sources">
+    <h2>Sources</h2>
+    <ol>
+      <li>SEBI, <em>Measures to Strengthen Equity Index Derivatives Framework for Increased Investor Protection and Market Stability</em>, SEBI/HO/MRD/TPD-1/P/CIR/2024/132, 1 October 2024: para 5.1–5.6 for the measures, para 7 for effective dates.</li>
+      <li>SEBI, <em>Updated SEBI Study Reveals 93% of Individual Traders Incurred Losses in Equity F&amp;O between FY22 and FY24; Aggregate Losses Exceed ₹1.8 Lakh Crores Over Three Years</em>, press release, 23 September 2024.</li>
+      <li>SEBI, <em>Analysis of Profits &amp; Losses in the Equity Derivatives Segment (FY22–FY24)</em>, Department of Economic and Policy Analysis, September 2024 (91.1% of individual traders, about 73 lakh, in FY24; average net loss ₹1.20 lakh).</li>
+      <li>SEBI Master Circular for Stock Exchanges and Clearing Corporations, 16 October 2023, chapter 5 (SPAN and extreme loss margin framework), as referenced in the October 2024 circular.</li>
+    </ol>
+    <p class="disclaimer">This is educational material about how derivatives work. It is not investment advice, not a recommendation to trade any contract, and not a solicitation. Derivatives carry a risk of loss larger than the capital deployed in the case of short positions. I am not a SEBI-registered investment adviser.</p>
+  </footer>
+
+  <div class="lp-foot">© 2026 Yuvraj Sureka · <a href="../index.html">yuvrajsureka47.github.io/YuvrajSureka</a></div>
+</main>
+
+</body>
+</html>
