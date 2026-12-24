@@ -1392,7 +1392,7 @@
         document.getElementById('r_swp_left').textContent = fmt(out.corpusLeft);
         document.getElementById('r_swp_withdrawn').textContent = fmt(out.totalWithdrawn);
         const yrs = Math.floor(out.monthsLasted / 12), mths = out.monthsLasted % 12;
-        const span = (yrs > 0 ? yrs + ' yr ' : '') + (mths > 0 ? mths + ' mo' : (yrs > 0 ? '' : '0 mo'));
+        const span = ((yrs > 0 ? yrs + ' yr' : '') + (mths > 0 ? ' ' + mths + ' mo' : '')).trim() || '0 mo';
         document.getElementById('r_swp_lasts').textContent = out.depleted ? span + ' (runs out)' : span + ' (whole term)';
         const note = document.getElementById('r_swp_note');
         if (out.depleted) {
