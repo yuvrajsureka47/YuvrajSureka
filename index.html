@@ -31,6 +31,8 @@
     }
 
     html { scroll-behavior: smooth; }
+    /* keep section headings clear of the fixed top bar when jumping to an anchor */
+    section[id] { scroll-margin-top: 66px; }
 
     body {
       background: var(--black);
